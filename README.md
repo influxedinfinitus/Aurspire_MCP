@@ -1,2 +1,2 @@
 # Aurspire_MCP
-Give two assets (e.g BTC-SPY), returns how both tickers interact compared to normal, under 10 seconds. 
+Take a group of assets (BTC-SPY-TLT), and compute cross asset behavior for the what happened, when it happened and how. 
