@@ -1,8 +1,8 @@
 # Data guide
 
-All files are CSV. Dates use the form `2025-04-08`. Times use the form `2025-04-08T20:00Z` (UTC). An empty field means that the value is not known.
+All files are CSV. Dates use the form `2025-04-08`. An empty field means that the value is not known.
 
-**Coverage.** The last day is 2026-12-28. `manifest.json` has the first day, the last day and the number of rows of each file.
+**Coverage.** The last day is 2026-12-28. `manifest.json` has the first day, the last day and the number of rows of each file. It also has the version of the calculation (`recipe`), which is the same for all files. All values use daily returns.
 
 **Reconstruction.** We calculated all values in December 2026, from past prices. Each value uses only prices up to its own day. But the source can correct old prices, so a value is not a record of what you could read on that day.
 
@@ -17,7 +17,6 @@ All files are CSV. Dates use the form `2025-04-08`. Times use the form `2025-04-
 | `same_direction_share` | Part of the days on which both assets went up, or both went down |
 | `observation_count`, `start_date`, `end_date` | The days in the calculation |
 | `partial_year` | `True` if the year is not complete |
-| `methodology` | The method |
 
 ## rolling_correlations.csv
 
@@ -28,18 +27,14 @@ One row for each session. Each column is a pair, for example `BTC-USD_SPY`. The 
 | Column | Meaning |
 | --- | --- |
 | `session`, `symbol_a`, `symbol_b` | The day and the pair |
-| `lens` | `propagation`: the measurement uses returns |
 | `alignment` | How the two assets move together now, from −1 to 1 |
 | `usual_alignment` | What was normal for this pair before this day |
 | `alignment_difference` | `alignment` minus `usual_alignment` |
 | `rarity` | Position of the alignment among its last 365 values. 0 = lowest, 1 = highest |
-| `classification` | `more_aligned_than_usual`: rarity of 0.95 or more. `less_aligned_than_usual`: 0.05 or less. `usual`: between them. `insufficient_history`: too few earlier values |
+| `classification` | `more_aligned_than_usual`: rarity of 0.95 or more. `less_aligned_than_usual`: 0.05 or less. `usual`: between them. `too_early_to_compare`: see below |
 | `since` | First day of the unusual period, if the day is unusual |
-| `observed_at` | When the last price of this day was complete. For Bitcoin pairs this is 00:00 UTC on the next day |
-| `available_at` | When this value was calculated |
-| `published_at` | Empty. Git has the date on which this file was published |
-| `recipe` | Version of the calculation |
-| `reconstruction_status` | `reconstructed` for all rows |
+
+**Too early to compare.** The first 180 days of each pair have an alignment, but nothing to compare it with. Aurspire must first see enough days to know what is usual for the pair. For these days, `usual_alignment`, `alignment_difference` and `rarity` are empty, and `classification` is `too_early_to_compare`. The value itself is correct. Bitcoin pairs have a comparison from 2016-07-08, and the other pairs from 2015-10-22.
 
 ## relationship_events.csv
 

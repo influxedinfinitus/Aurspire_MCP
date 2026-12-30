@@ -13,4 +13,4 @@ print(table.rename_axis(None).to_string(float_format="%.2f"))
 part = y[y.partial_year].end_date
 if len(part):
     print(f"\n{part.iloc[0][:4]} is not complete. It ends on {part.max()}.")
-print(f"Method: {y.methodology.iloc[0]}. This is not the Aurspire alignment.")
+print("Method: Pearson correlation of daily log returns on US sessions. This is not the Aurspire alignment.")

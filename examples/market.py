@@ -8,7 +8,7 @@ DATA = Path(__file__).resolve().parent.parent/"data"
 SYMBOLS = ["BTC-USD", "SPY", "GLD", "UUP"]
 PAIRS = [("BTC-USD", "SPY"), ("BTC-USD", "GLD"), ("BTC-USD", "UUP"), ("SPY", "GLD"), ("SPY", "UUP"), ("GLD", "UUP")]
 LABELS = {"more_aligned_than_usual": "closer than usual", "less_aligned_than_usual": "less close or more opposite than usual",
-          "usual": "usual", "insufficient_history": "not enough history"}
+          "usual": "usual", "too_early_to_compare": "too early to compare"}
 CALCULATED = "Period calculated later from past prices (reconstructed)."
 
 
