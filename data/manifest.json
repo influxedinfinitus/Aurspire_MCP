@@ -1,0 +1,151 @@
+{
+  "name": "Aurspire market behavior datasets",
+  "data_through": "2026-12-28",
+  "calculated_at": "2026-12-30T02:27:22.354659+00:00",
+  "recipe": "aurspire.behavior.v3.6-d4528dc91c",
+  "lens": "propagation",
+  "reconstruction": "All rows were calculated later, from the prices that the source gave at calculated_at. They are not a record of values that were live on that day.",
+  "published_at": null,
+  "contains_source_prices": false,
+  "files": {
+    "relationship_history.csv": {
+      "rows": 17412,
+      "columns": [
+        "session",
+        "symbol_a",
+        "symbol_b",
+        "lens",
+        "alignment",
+        "usual_alignment",
+        "alignment_difference",
+        "rarity",
+        "classification",
+        "since",
+        "observed_at",
+        "available_at",
+        "published_at",
+        "recipe",
+        "reconstruction_status"
+      ],
+      "first": "2015-02-05",
+      "last": "2026-12-28"
+    },
+    "relationship_events.csv": {
+      "rows": 435,
+      "columns": [
+        "symbol_a",
+        "symbol_b",
+        "classification",
+        "start_date",
+        "end_date",
+        "duration_sessions",
+        "unusual_sessions",
+        "maximum_deviation",
+        "ongoing",
+        "lens",
+        "recipe"
+      ],
+      "first": "2015-10-23",
+      "last": "2026-12-24"
+    },
+    "annual_correlations.csv": {
+      "rows": 72,
+      "columns": [
+        "year",
+        "symbol_a",
+        "symbol_b",
+        "correlation",
+        "same_direction_share",
+        "observation_count",
+        "start_date",
+        "end_date",
+        "partial_year",
+        "methodology"
+      ],
+      "first": "2015-01-02",
+      "last": "2026-12-28"
+    },
+    "rolling_correlations.csv": {
+      "rows": 3014,
+      "columns": [
+        "session",
+        "BTC-USD_SPY",
+        "BTC-USD_GLD",
+        "BTC-USD_UUP",
+        "SPY_GLD",
+        "SPY_UUP",
+        "GLD_UUP"
+      ],
+      "first": "2015-01-02",
+      "last": "2026-12-28"
+    },
+    "historical_drawdowns.csv": {
+      "rows": 7,
+      "columns": [
+        "period",
+        "peak_date",
+        "trough_date",
+        "SPY_return",
+        "BTC_return",
+        "GLD_return",
+        "UUP_return",
+        "sessions",
+        "SPY_BTC_correlation_year_before",
+        "SPY_GLD_correlation_year_before",
+        "SPY_UUP_correlation_year_before",
+        "SPY_BTC_correlation_during",
+        "SPY_GLD_correlation_during",
+        "SPY_UUP_correlation_during",
+        "recovered_date"
+      ],
+      "first": "2015-05-21",
+      "last": "2026-10-06"
+    },
+    "asset_behavior.csv": {
+      "rows": 13422,
+      "columns": [
+        "session",
+        "symbol",
+        "lens",
+        "direction",
+        "times_usual_size",
+        "move_rarity",
+        "classification",
+        "movement_rarity",
+        "reconstruction_status"
+      ],
+      "first": "2015-01-01",
+      "last": "2026-12-28"
+    },
+    "market_breadth.csv": {
+      "rows": 3074,
+      "columns": [
+        "session",
+        "asset_group",
+        "assets",
+        "closed_up",
+        "closed_down",
+        "unusual_moves",
+        "unusual_moves_expected_by_chance",
+        "mean_alignment",
+        "usual_alignment",
+        "reconstruction_status"
+      ],
+      "first": "2022-01-01",
+      "last": "2026-12-28"
+    },
+    "assets.csv": {
+      "rows": 4,
+      "columns": [
+        "symbol",
+        "asset_name",
+        "asset_class",
+        "first_available_date",
+        "last_available_date",
+        "observation_count",
+        "source",
+        "measurement_version"
+      ]
+    }
+  }
+}
