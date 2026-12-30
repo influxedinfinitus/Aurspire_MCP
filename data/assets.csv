@@ -1,5 +1,5 @@
-symbol,asset_name,asset_class,first_available_date,last_available_date,observation_count,source,measurement_version
-BTC-USD,Bitcoin,cryptocurrency,2014-09-17,2026-12-28,4486,Yahoo Finance daily closes (not in this repository),aurspire.behavior.v3.6-d4528dc91c
-SPY,US large companies (SPDR S&P 500 ETF),US equity fund,2014-01-02,2026-12-28,3266,Yahoo Finance daily closes (not in this repository),aurspire.behavior.v3.6-d4528dc91c
-GLD,Gold (SPDR Gold Shares),gold fund,2014-01-02,2026-12-28,3266,Yahoo Finance daily closes (not in this repository),aurspire.behavior.v3.6-d4528dc91c
-UUP,US dollar (Invesco DB US Dollar Index Bullish Fund),currency fund,2014-01-02,2026-12-28,3266,Yahoo Finance daily closes (not in this repository),aurspire.behavior.v3.6-d4528dc91c
+symbol,asset_name,asset_class,first_available_date,last_available_date,observation_count
+BTC-USD,Bitcoin,cryptocurrency,2014-09-17,2026-12-28,4486
+SPY,US large companies (SPDR S&P 500 ETF),US equity fund,2014-01-02,2026-12-28,3266
+GLD,Gold (SPDR Gold Shares),gold fund,2014-01-02,2026-12-28,3266
+UUP,US dollar (Invesco DB US Dollar Index Bullish Fund),currency fund,2014-01-02,2026-12-28,3266

@@ -39,15 +39,19 @@ class Data(unittest.TestCase):
             self.assertEqual((len(f), list(f.columns)), (x["rows"], x["columns"]))
         self.assertEqual(set(m["files"]), {p.name for p in (ROOT/"data").glob("*.csv")})
 
+    def test_each_column_has_information(self):
+        for p in (ROOT/"data").glob("*.csv"):
+            f = pd.read_csv(p)
+            self.assertEqual([c for c in f if f[c].nunique(dropna=False) == 1 and c != "last_available_date"], [], p.name)
+
     def test_values_agree_with_their_labels(self):
         h = load("relationship_history.csv")
         self.assertTrue(h.alignment.between(-1, 1).all())
-        want = np.select([h.rarity.isna(), h.rarity >= .95, h.rarity <= .05], ["insufficient_history", "more_aligned_than_usual", "less_aligned_than_usual"], "usual")
+        want = np.select([h.rarity.isna(), h.rarity >= .95, h.rarity <= .05], ["too_early_to_compare", "more_aligned_than_usual", "less_aligned_than_usual"], "usual")
         self.assertTrue((h.classification == want).all())
         unusual = h.classification.isin(["more_aligned_than_usual", "less_aligned_than_usual"])
         self.assertTrue((h.since.notna() == unusual).all())
         self.assertTrue((h.since[unusual] <= h.session[unusual]).all())
-        self.assertTrue((h.reconstruction_status == "reconstructed").all())
         self.assertTrue(((h.alignment-h.usual_alignment-h.alignment_difference).dropna().abs() < .006).all())
 
     def test_events_agree_with_the_days(self):

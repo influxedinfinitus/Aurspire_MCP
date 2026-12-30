@@ -9,7 +9,7 @@ from market import load, matrix, show  # noqa: E402
 
 BEFORE = 20
 c = matrix("classification")
-c = c[(c != "insufficient_history").all(axis=1)]
+c = c[(c != "too_early_to_compare").all(axis=1)]
 odd = (c != "usual").astype(int)
 recent = odd.rolling(BEFORE).max().dropna()  # 1 if a pair was unusual at least once in 20 sessions.
 rows = []

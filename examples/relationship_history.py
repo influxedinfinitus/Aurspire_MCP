@@ -31,7 +31,7 @@ start = (pd.Timestamp(end)-back).strftime("%Y-%m-%d") if back is not None else d
 part = h[(h.session >= start) & (h.session <= end)]
 if part.empty:
     sys.exit(f"There is no data from {start} to {end}. This pair has data from {h.session.min()} to {h.session.max()}.")
-known = part[part.classification != "insufficient_history"]
+known = part[part.classification != "too_early_to_compare"]
 print(f"{a} and {b}\nPeriod with data: {part.session.min()} to {part.session.max()}, {len(part)} sessions.")
 if start < h.session.min():
     print(f"You asked for data from {start}. The data starts later.")
